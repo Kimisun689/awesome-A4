@@ -16,7 +16,8 @@ def render(lang, c):
     c = {k: escape(v) if isinstance(v, str) else v for k, v in c.items()}
     canonical = ORIGIN + lang + "/"
     tools = page_tools({k: k + "/" for k in COPY}, lang, "../", canonical, copy_title)
-    alternates = "\n".join(f'<link rel="alternate" hreflang="{k}" href="{ORIGIN}{k}/">' for k in COPY)
+    alternates = "\n".join(f'<link rel="alternate" hreflang="{"pt-BR" if k == "pt" else k}" href="{ORIGIN}{k}/">' for k in COPY)
+    home_url = "../../" if lang == "en" else f"../../?lang={lang}"
     steps = "\n".join(f'      <li>{escape(s)}</li>' for s in c["steps"])
     return f"""<!doctype html>
 <html lang="{lang}" dir="{'rtl' if lang == 'ar' else 'ltr'}">
@@ -33,13 +34,17 @@ def render(lang, c):
 <meta property="og:title" content="{c["title"]} · AwesomeA4">
 <meta property="og:description" content="{c["lead"]}">
 <meta property="og:url" content="{canonical}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@a44world">
+<meta name="twitter:title" content="{c["title"]} · AwesomeA4">
+<meta name="twitter:description" content="{c["lead"]}">
 <link rel="stylesheet" href="../community-print.css">
 <link rel="stylesheet" href="../../page-tools.css">
 <script src="../../page-share.js" defer></script>
 </head>
 <body>
 <header class="wrap sitebar">
-  <a href="../../?lang={lang}" class="wordmark"><bdi>AwesomeA4</bdi></a>
+  <a href="{home_url}" class="wordmark"><bdi>AwesomeA4</bdi></a>
   <a href="../../browse/{lang}/">{c["browse"]}</a>
   {tools}
 </header>
