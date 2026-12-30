@@ -8,5 +8,8 @@ preview_page_*.png
 # Search and share pages are produced in the Pages build.
 /docs/works/
 /docs/browse/
+/docs/category/
 /docs/sitemap.xml
+/docs/llms.txt
+/docs/llms-full.txt
 /docs/discovery-data.js
