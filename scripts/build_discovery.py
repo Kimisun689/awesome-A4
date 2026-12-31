@@ -8,6 +8,7 @@ from page_tools import page_tools
 from contributor_credits import load_public_credits
 from contributor_recognition import WORDS as RECOGNITION
 from build_contribute import write_ranking
+from build_topic_hubs import build_topic_hubs
 from pathlib import Path
 from urllib.parse import quote
 from xml.etree import ElementTree as ET
@@ -485,7 +486,8 @@ class _PilotLinks(HTMLParser):
 def pilot_sitemap_urls(docs):
     # The homepage link is the publication signal, not the presence of a folder.
     # Partial language catalogues are not full translated browse/ pages.
-    candidates = _PilotLinks((docs / "index.html").read_text(encoding="utf-8")).links
+    index_file = docs / "index.html"
+    candidates = _PilotLinks(index_file.read_text(encoding="utf-8")).links if index_file.is_file() else []
     result = []
     for route in sorted(set(candidates)):
         match = re.fullmatch(r"language-pilots/([a-z]{2,3})/", route)
@@ -651,6 +653,11 @@ def build_discovery(root, catalog):
         if (docs / path / "index.html").is_file():
             urls.append(ORIGIN + path)
     urls.extend(pilot_sitemap_urls(docs))
+    try:
+        hub_urls = build_topic_hubs(root, catalog)
+        urls.extend(hub_urls)
+    except Exception as e:
+        print(f"[warn] build_topic_hubs: {e}")
     ns="http://www.sitemaps.org/schemas/sitemap/0.9"; ET.register_namespace("",ns)
     tag=lambda s:"{"+ns+"}"+s
     xml=ET.Element(tag("urlset"))

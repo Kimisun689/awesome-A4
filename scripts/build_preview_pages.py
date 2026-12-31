@@ -65,6 +65,8 @@ def stage_download_analytics(site):
     targets = [
         *(site / "browse").glob("*/index.html"),
         *(site / "works").glob("*/*/index.html"),
+        *(site / "hubs").glob("*/index.html"),
+        *(site / "hubs").glob("*/*/index.html"),
     ]
     for family in ("language-pilots", "reading-circle"):
         base = site / family

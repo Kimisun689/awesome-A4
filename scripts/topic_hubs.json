@@ -1,0 +1,362 @@
+[
+  {
+    "id": "offline-classroom-math",
+    "icon": "📐",
+    "schema_type": [
+      "CollectionPage",
+      "LearningResource"
+    ],
+    "items": [
+      "kids-counting-and-math-kit",
+      "kids-math-practice-2026-W50",
+      "printable-ruler-and-protractor",
+      "platonic-solids-nets-2026-W50",
+      "paper-bridge-lab"
+    ],
+    "locales": {
+      "en": {
+        "title": "Offline Classroom Math & STEM Manipulatives (Printable A4)",
+        "nav": "Classroom Math",
+        "description": "Free, ink-saving printable math worksheets, counting cards, 1:1 rulers, and geometric nets for offline classrooms and homeschools.",
+        "lead": "Zero-screen numeracy and STEM tools designed for primary classrooms, homeschool groups, and community workshops. All materials print on standard A4 paper with minimal ink.",
+        "pedagogy": "Hands-on spatial reasoning and tactile numeracy accelerate arithmetic comprehension. By cutting, measuring, and folding physical sheets, students internalize fractions, 3D geometry, and structural engineering concepts without digital screen fatigue.",
+        "print_guide": "Print single-sided at 100% Actual Size (no scaling) on 80 gsm paper. Ensure true-scale measurement lines match the physical test bar before classroom distribution."
+      },
+      "zh": {
+        "title": "课堂与家庭数学启蒙教具与练习纸（A4 极简省墨）",
+        "nav": "数学教具",
+        "description": "免费、低耗墨的 A4 打印数学练习纸、点阵数卡、1:1 精确测量尺与多面体展开图，专为无屏幕课堂与家庭启蒙设计。",
+        "lead": "专为小学课堂、家庭自育与无网络环境打造的触觉数学与 STEM 教具包。所有素材均基于标准 A4 纸张排版，黑白线稿极省墨。",
+        "pedagogy": "实物触觉与空间折叠能极大加深儿童对抽象数理概念的理解。通过亲手剪裁分数圆片、折叠柏拉图多面体与测试纸桥承重，孩子们在动手实践中掌握数感与几何直觉。",
+        "print_guide": "使用 80g 普通 A4 纸单面打印，打印选项务必选择“实际大小 / 100% 无缩放”，以保证测量尺与量角器的 1:1 物理精度。"
+      },
+      "fr": {
+        "title": "Outils mathématiques et fiches pédagogiques hors ligne A4",
+        "nav": "Maths scolaires",
+        "description": "Fiches d’exercices mathématiques, réglettes 1:1 et patrons géométriques gratuits à imprimer sur papier A4 pour la classe et l’école à la maison.",
+        "lead": "Ressources de numératie concrètes et manipulables sans écran, conçues pour les écoles primaires, l’instruction en famille et les ateliers scolaires.",
+        "pedagogy": "La manipulation tactile favorise la compréhension spatiale et arithmétique. Les élèves découpent, mesurent et construisent en 3D sans dépendre d’écrans.",
+        "print_guide": "Imprimer au format A4 à 100% (taille réelle, sans mise à l’échelle) sur papier 80 g/m² standard."
+      },
+      "es": {
+        "title": "Material manipulativo de matemáticas y fichas A4 para el aula",
+        "nav": "Matemáticas",
+        "description": "Fichas imprimibles gratuitas de matemáticas, reglas 1:1 y redes geométricas en A4 para aulas sin pantallas y educación en el hogar.",
+        "lead": "Herramientas tangibles de cálculo y STEM para primaria y apoyo escolar. Diseño vectorial monocromo de mínimo consumo de tinta.",
+        "pedagogy": "El aprendizaje táctil refuerza el razonamiento lógico-matemático. Al cortar fracciones y armar poliedros tridimensionales, los conceptos abstractos cobran vida.",
+        "print_guide": "Imprimir en papel A4 estándar a tamaño real (100% sin ajuste de escala) para conservar las medidas exactas."
+      },
+      "sw": {
+        "title": "Zana za hisabati na karatasi za mazoezi ya darasani A4",
+        "nav": "Hisabati",
+        "description": "Karatasi za bure za kuchapisha za hisabati, rula za vipimo halisi, na maumbo ya kijiometria kwa ajili ya madarasa yasiyo na mtandao.",
+        "lead": "Zana za kujifunzia hesabu kwa vitendo zilizosanifiwa kwa ajili ya wanafunzi wa shule za msingi bila kutumia skrini.",
+        "pedagogy": "Wanafunzi wanapojifunza kwa kugusa na kukunja karatasi, uelewa wao wa maumbo na nambari huongezeka kwa kasi.",
+        "print_guide": "Chapisha kwenye karatasi ya A4 kwa ukubwa halisi (100%) bila kupunguza wala kuongeza kipimo."
+      },
+      "pt": {
+        "title": "Recursos manipulativos de matemática e fichas escolares A4",
+        "nav": "Matemática",
+        "description": "Fichas de exercícios matemáticos, réguas 1:1 e moldes geométricos gratuitos para impressão em A4 para salas de aula e ensino doméstico.",
+        "lead": "Instrumentos táteis de numeramento e ciências pensados para ambientes escolares sem telas e com economia de tinta.",
+        "pedagogy": "Manipular papel desenvolve a percepção espacial e o raciocínio quantitativo por meio da prática direta e lúdica.",
+        "print_guide": "Imprima em papel A4 comum a 100% (tamanho real) para manter a calibração física dos instrumentos de medição."
+      },
+      "ar": {
+        "title": "أدوات الرياضيات التعليمية وأوراق العمل المطبوعة بحجم A4",
+        "nav": "رياضيات الفصل",
+        "description": "أوراق عمل مجانية وموفرة للحبر لتعليم الرياضيات والمساطر الهندسية بدقة 1:1 لمدارس ومجموعات التعليم المنزلي.",
+        "lead": "وسائل تعليمية ملموسة للرياضيات بدون شاشات إلكترونية، مصممة للفصول الابتدائية والتعلم المنزلي بأقل استهلاك للحبر.",
+        "pedagogy": "التعلم الحسي ولمس الأشكال الهندسية وطي الورق يعزز الاستيعاب الرياضي والإدراك الفراغي لدى الطلاب.",
+        "print_guide": "اطبع على ورق A4 بقياس 100% بالحجم الفعلي بدون تحجيم لضمان دقة المساطر وأدوات القياس."
+      }
+    }
+  },
+  {
+    "id": "low-ink-paper-games",
+    "icon": "🎲",
+    "schema_type": [
+      "CollectionPage",
+      "Game"
+    ],
+    "items": [
+      "classic-paper-games-pack",
+      "island-grid-duel",
+      "weekly-logic-pack-2026-W50",
+      "tangram-puzzle-pack-2026-W50",
+      "curiosity-trivia-cards"
+    ],
+    "locales": {
+      "en": {
+        "title": "Low-Ink Pen & Paper Board Games (Print & Play A4)",
+        "nav": "Paper Games",
+        "description": "Print-and-play abstract strategy games, logic puzzles, and two-player pen games. 100% free, low ink, screen-free fun on a single sheet of A4.",
+        "lead": "Screen-free entertainment for rainy days, classroom breaks, travel, and family game nights. Requires only a single sheet of A4 and a pencil.",
+        "pedagogy": "Turn-based pen-and-paper games develop strategic planning, spatial geometry, deductive reasoning, and cooperative sportsmanship without digital distractions.",
+        "print_guide": "Print single-sided on scrap paper or 80 gsm stock. For reusable game boards, slip the sheet into a clear plastic sleeve and use dry-erase markers."
+      },
+      "zh": {
+        "title": "低耗墨纸上双人对弈与益智桌游（即印即玩 A4）",
+        "nav": "纸上桌游",
+        "description": "单页 A4 打印即玩的纸笔博弈游戏、经典策略棋与逻辑数独谜题。零门槛、极省墨、完全脱离屏幕的智力乐趣。",
+        "lead": "适合雨天室内、课间休息、旅行途中与家庭互动的无屏幕桌游集合。仅需一张 A4 纸与一支铅笔即可畅玩。",
+        "pedagogy": "纸笔策略游戏有效锻炼儿童的前瞻思考、空间占领分析与逆向逻辑推理能力，在面对面互动中建立良性胜负观。",
+        "print_guide": "单面打印，可使用废纸反面。如需重复游玩，可将打印纸装入透明文件袋，使用可擦白板笔反复对战。"
+      },
+      "fr": {
+        "title": "Jeux de société papier et énigmes à imprimer A4 (Print & Play)",
+        "nav": "Jeux papier",
+        "description": "Jeux de stratégie abstraits, énigmes logiques et duels au crayon imprimables sur une seule feuille A4 sans écran et avec peu d’encre.",
+        "lead": "Divertissement convivial sans écran pour la classe, la maison ou les voyages. Une feuille et un crayon suffisent.",
+        "pedagogy": "Favorise la réflexion logique, la patience et l’interaction sociale face à face.",
+        "print_guide": "Imprimer sur papier A4 standard. Glissez la feuille dans une pochette transparente pour rejouer avec un feutre effaçable."
+      },
+      "es": {
+        "title": "Juegos de mesa en papel y acertijos imprimibles A4 (Print & Play)",
+        "nav": "Juegos de mesa",
+        "description": "Juegos de estrategia y lógica para imprimir en una sola hoja A4. Bajo consumo de tinta, sin pantallas y 100% gratuitos.",
+        "lead": "Juegos rápidos y entretenidos para jugar en pareja o en solitario en el colegio, en casa o de viaje con solo un lápiz.",
+        "pedagogy": "Estimula el pensamiento crítico, la toma de decisiones estratégicas y el juego cooperativo.",
+        "print_guide": "Imprime en A4 normal. Puedes plastificar la hoja o usar una funda plástica para jugar una y otra vez con rotulador borrable."
+      },
+      "sw": {
+        "title": "Michezo ya karatasi na mafumbo ya kuchapisha A4",
+        "nav": "Michezo ya karatasi",
+        "description": "Michezo ya kimkakati na mafumbo ya akili inayochapishwa kwenye karatasi moja ya A4. Inatumia wino kidogo na haihitaji skrini.",
+        "lead": "Burudani ya kuelimisha bila skrini kwa ajili ya mapumziko ya shuleni na wakati wa familia.",
+        "pedagogy": "Hujenga stadi za kufikiri kwa kina, kupanga mikakati, na kushirikiana ana kwa ana.",
+        "print_guide": "Chapisha upande mmoja kwenye karatasi ya kawaida ya A4."
+      },
+      "pt": {
+        "title": "Jogos de tabuleiro em papel e enigmas para imprimir A4 (Print & Play)",
+        "nav": "Jogos de papel",
+        "description": "Jogos de estratégia abstrata, lógica e passatempos a lápis para imprimir em uma folha A4 com baixo uso de tinta.",
+        "lead": "Diversão sem telas para intervalos escolares, viagens e noites em família com apenas uma folha e lápis.",
+        "pedagogy": "Incentiva o raciocínio dedutivo, a convivência presencial e a tomada de decisões ponderadas.",
+        "print_guide": "Imprima em folha A4. Use um protetor plástico transparente para reutilizar com marcador de quadro branco."
+      },
+      "ar": {
+        "title": "ألعاب الطاولة الورقية وألغاز القلم والورقة بحجم A4 (اطبع والعب)",
+        "nav": "ألعاب ورقية",
+        "description": "ألعاب استراتيجية وألغاز ذكاء ثنائية تُطبع على ورقة A4 واحدة. موفرة للحبر تماماً وخالية من الشاشات الإلكترونية.",
+        "lead": "أنشطة ترفيهية ذكية وفورية للاستراحات والرحلات وجلسات العائلة، لا تحتاج سوى ورقة وقلم رصاص.",
+        "pedagogy": "تنمي ألعاب التفكير التخطيط الاستراتيجي والذكاء المكاني والتفاعل الاجتماعي المباشر.",
+        "print_guide": "اطبع على ورقة A4، ويمكن وضعها داخل غلاف بلاستيكي شفاف للكتابة والمسح المتكرر."
+      }
+    }
+  },
+  {
+    "id": "one-sheet-pocket-books",
+    "icon": "📖",
+    "schema_type": [
+      "CollectionPage",
+      "CreativeWork"
+    ],
+    "items": [
+      "aesops-fables-mini-zine",
+      "world-proverbs-pocket-zine",
+      "meiping-silhouette-pattern-zine"
+    ],
+    "locales": {
+      "en": {
+        "title": "One-Sheet 8-Page Folded Pocket Books & Zines (Printable A4)",
+        "nav": "Pocket Zines",
+        "description": "Transform a single sheet of A4 paper into an 8-page folded mini pocket book with one cut and no glue. Timeless public-domain literature & wisdom.",
+        "lead": "The magic of micro-publishing: fold and cut one sheet of A4 paper to create a durable 8-page booklet that slips into any pocket.",
+        "pedagogy": "Physical book-making builds deep ownership of reading. Folding zines teaches geometric sequencing, spatial manipulation, and inspires young writers to publish their own stories.",
+        "print_guide": "Print single-sided on 80–100 gsm paper. Fold in half horizontally, fold in half twice vertically, make one scissor slit along the central fold, and push inward to form an 8-page book."
+      },
+      "zh": {
+        "title": "一纸八页公版折叠口袋书（Zine 迷你小书 A4 打印）",
+        "nav": "折叠口袋书",
+        "description": "只需一张标准 A4 纸、剪一刀、三道折痕，即可手工制作一本 8 页微型口袋书。收录伊索寓言、世界谚语与经典文学。",
+        "lead": "一页纸的微出版奇迹：无需胶水与装订订书机，通过精妙的几何折叠与正中一剪，轻松折出掌心大小的 8 页读物。",
+        "pedagogy": "亲手做书能显著激发儿童与青少年的阅读热爱。折纸小书不仅锻炼手眼协调，更直观展现了排版逻辑与书籍结构，鼓励孩子们成为内容创作者。",
+        "print_guide": "使用 80–100g A4 纸单面打印。横向对折一次，纵向对折两次，沿中缝虚线剪开一刀，向内对推即可自然成书。"
+      },
+      "fr": {
+        "title": "Mini-livres de poche et fanzines pliés en une feuille A4",
+        "nav": "Livres de poche",
+        "description": "Transformez une seule feuille A4 en un livret de 8 pages avec un simple coup de ciseaux et quelques pliages, sans colle ni agrafe.",
+        "lead": "L’art de la micro-édition à portée de main : créez un mini-livre de poche de 8 pages avec une feuille A4.",
+        "pedagogy": "La fabrication de son propre livre renforce l’appétit pour la lecture et initie à la mise en page et à la créativité littéraire.",
+        "print_guide": "Imprimer en recto seul sur papier A4. Plier en 8, découper la fente centrale et replier en livret."
+      },
+      "es": {
+        "title": "Mini libros de bolsillo plegables de 8 páginas en una hoja A4 (Zines)",
+        "nav": "Libros de bolsillo",
+        "description": "Convierte una hoja A4 en un libro plegado de 8 páginas con un solo corte de tijera y sin pegamento. Literatura clásica y fábulas de dominio público.",
+        "lead": "Microedición accesible: un mini libro resistente de 8 páginas que cabe en la palma de la mano o en el bolsillo.",
+        "pedagogy": "Crear su propio libro motiva a niños y jóvenes a leer y escribir, desarrollando la destreza manual y la comprensión editorial.",
+        "print_guide": "Imprimir a una cara en papel A4. Doblar en ocho partes, hacer un corte central y doblar en forma de librito."
+      },
+      "sw": {
+        "title": "Vitabu vidogo vya mfukoni vya kukunja vya kurasa 8 (Karatasi moja ya A4)",
+        "nav": "Vitabu vya mfukoni",
+        "description": "Geuza karatasi moja ya A4 kuwa kijitabu chenye kurasa 8 kwa mkasi mmoja bila gundi. Hekaya na methali za kale za ulimwengu.",
+        "lead": "Uchapishaji mdogo unaovutia: tengeneza kijitabu cha kurasa 8 kinachotoshea mfukoni kwa kukunja karatasi moja tu.",
+        "pedagogy": "Kutengeneza vitabu kwa mikono huchochea mapenzi ya kusoma na kukuza stadi za uandishi.",
+        "print_guide": "Chapisha upande mmoja kwenye karatasi ya A4, kata katikati na ukunje kuwa kijitabu."
+      },
+      "pt": {
+        "title": "Mini zines e livretos de bolso dobráveis de 8 páginas (Uma folha A4)",
+        "nav": "Livretos de bolso",
+        "description": "Transforme uma folha A4 em um livreto de 8 páginas com apenas um corte de tesoura e dobras simples, sem cola nem grampos.",
+        "lead": "A beleza dos zines: uma publicação completa de bolso que qualquer pessoa pode dobrar e levar consigo.",
+        "pedagogy": "Fazer o próprio livro estimula o vínculo com a leitura e desenvolve noções de paginação e narrativa visual.",
+        "print_guide": "Imprima em um lado no papel A4. Dobre em 8 retângulos, corte a fenda central e junte as pontas para fechar o livreto."
+      },
+      "ar": {
+        "title": "كتيبات الجيب المصغرة القابلة للطي في 8 صفحات (ورقة A4 واحدة)",
+        "nav": "كتيبات جيب",
+        "description": "حوّل ورقة A4 واحدة إلى كتيب صغير من 8 صفحات بقصّة مقص واحدة وبدون غراء. حكايات إيسوب وحكم عالمية من التراث العام.",
+        "lead": "سحر النشر المصغر: اصنع كتيب جيب ممتعاً ومفيداً يحمله الطفل معه في كل مكان وبأبسط الإمكانيات.",
+        "pedagogy": "صناعة الكتب يدوياً تغرس حب القراءة في نفوس الصغار وتعرفهم على تسلسل الصفحات وبناء القصة.",
+        "print_guide": "اطبع على وجه واحد لورقة A4. قم بطي الورقة ثلاث مرات وعمل شق صغير في المنتصف ثم ضم الأطراف ليصبح كتيباً."
+      }
+    }
+  },
+  {
+    "id": "a4-vs-us-letter-guide",
+    "icon": "📄",
+    "schema_type": [
+      "CollectionPage",
+      "Guide"
+    ],
+    "items": [
+      "printable-ruler-and-protractor",
+      "classic-dart-airplane"
+    ],
+    "locales": {
+      "en": {
+        "title": "A4 vs US Letter Printing Guide & Measurement Calibration Cheat Sheet",
+        "nav": "A4 vs Letter Guide",
+        "description": "How to print ISO 216 A4 printables on North American US Letter paper without distortion, plus 1:1 true-scale ruler calibration.",
+        "lead": "Master international paper sizes: understand the mathematical 1:√2 geometry of ISO A4 vs North American Letter, and print any sheet accurately.",
+        "pedagogy": "Comparing global standards provides a memorable lesson in applied mathematics, aspect ratios, industrial design history, and printer physics.",
+        "print_guide": "In the print dialog, select \"Fit to Printable Area\" for games and reading sheets. For 1:1 true-scale measuring tools, always select \"100% Actual Size\" and verify against the printed calibration line."
+      },
+      "zh": {
+        "title": "A4 与美标 Letter 纸张打印与测量校准指南（无失真换算）",
+        "nav": "A4/Letter 指南",
+        "description": "如何在北美 US Letter 打印机上完美输出国际 ISO A4 文件？宽高比几何原理、无失真打印设置与 1:1 实物比例校准指南。",
+        "lead": "搞懂国际纸张标准：剖析 ISO 216 的 1:√2 恒定比例与美标 Letter 的差异，掌握全球任意打印机的最佳设置。",
+        "pedagogy": "对比国际与北美纸张标准，是学习实用几何学、长宽比应用与工业标准化历史的生动案例。",
+        "print_guide": "游戏与阅读类纸张可直接选择“适应可打印区域”（轻微等比缩放 6% 不影响阅读）；对于 1:1 测量尺与量角器，必须选择“实际大小 / 100%”，并用实体尺核对校准线。"
+      },
+      "fr": {
+        "title": "Guide d’impression A4 vs US Letter et étalonnage des mesures",
+        "nav": "Guide A4 / Letter",
+        "description": "Comment imprimer des documents A4 sur du papier US Letter sans déformation, avec guide d’étalonnage à l’échelle 1:1.",
+        "lead": "Comprendre les formats internationaux : la géométrie 1:√2 du format ISO A4 comparée au format américain Letter.",
+        "pedagogy": "Une leçon concrète de géométrie appliquée et de standardisation industrielle.",
+        "print_guide": "Sélectionnez \"Ajuster à la zone imprimable\" pour les jeux, ou \"Taille réelle (100%)\" pour les instruments de mesure."
+      },
+      "es": {
+        "title": "Guía de impresión A4 vs US Letter y calibración de medidas 1:1",
+        "nav": "Guía A4 / Letter",
+        "description": "Aprende a imprimir plantillas A4 en papel US Letter sin distorsión y cómo calibrar reglas a escala real 1:1.",
+        "lead": "Domina las diferencias entre el estándar internacional ISO A4 (proporción 1:√2) y el formato Carta norteamericano.",
+        "pedagogy": "Una excelente demostración práctica de proporciones matemáticas, geometría y diseño industrial.",
+        "print_guide": "Elige \"Ajustar al área imprimible\" para juegos y lectura, o \"100% tamaño real\" para reglas e instrumentos de medición."
+      },
+      "sw": {
+        "title": "Mwongozo wa uchapishaji wa A4 na US Letter pamoja na vipimo halisi",
+        "nav": "Mwongozo wa A4/Letter",
+        "description": "Jinsi ya kuchapisha karatasi za A4 kwenye karatasi za US Letter bila kupoteza ubora na kulinganisha vipimo halisi.",
+        "lead": "Kuelewa tofauti kati ya vipimo vya kimataifa vya A4 na vipimo vya Marekani vya Letter.",
+        "pedagogy": "Somo zuri la hisabati ya maumbo na uwiano katika maisha halisi ya kila siku.",
+        "print_guide": "Chagua \"Ukubwa halisi\" (100%) kwa zana za kupimia, au \"Sawazisha na eneo\" kwa michezo na usomaji."
+      },
+      "pt": {
+        "title": "Guia de impressão A4 vs US Letter e calibração de escala 1:1",
+        "nav": "Guia A4 / Letter",
+        "description": "Como imprimir documentos no padrão A4 em papel Carta (US Letter) sem distorção e calibrar medidas em escala real.",
+        "lead": "Entenda a proporção 1:√2 do padrão internacional ISO 216 contra o formato Letter e imprima sem erros em qualquer lugar.",
+        "pedagogy": "Uma aula prática sobre geometria analítica, proporções e normas técnicas internacionais.",
+        "print_guide": "Selecione \"Ajustar à página\" para jogos e livretos, ou \"100% Tamanho Real\" para instrumentos de precisão como réguas."
+      },
+      "ar": {
+        "title": "دليل الطباعة بين مقاس A4 ومقاس Letter الأمريكي ومعايرة القياسات",
+        "nav": "دليل A4 و Letter",
+        "description": "كيفية طباعة مطبوعات A4 على ورق Letter بدون تشويه مع معايرة القياسات الدقيقة بنسبة 1:1.",
+        "lead": "تعرّف على الهندسة الرياضية لنسبة 1:√2 في المقاس الدولي A4 مقارنة بمقاس Letter المستخدم في أمريكا الشمالية.",
+        "pedagogy": "تطبيق عملي رائع للهندسة والنسب الرياضية وتاريخ المعايير الصناعية العالمية.",
+        "print_guide": "اختر \"ملائمة المساحة القابلة للطباعة\" للألعاب والقراءة، أو \"100% الحجم الفعلي\" للمساطر وأدوات القياس."
+      }
+    }
+  },
+  {
+    "id": "ngo-library-starter-pack",
+    "icon": "🎒",
+    "schema_type": [
+      "CollectionPage",
+      "LearningResource"
+    ],
+    "items": [
+      "kids-counting-and-math-kit",
+      "periodic-table-reference",
+      "classic-dart-airplane",
+      "borrow-and-return-cards",
+      "world-proverbs-pocket-zine"
+    ],
+    "locales": {
+      "en": {
+        "title": "NGO, Community Library & Rural School Starter Pack (Free A4 Essentials)",
+        "nav": "NGO & Library Pack",
+        "description": "Essential open-source educational kit for grassroots educators, rural libraries, and community centres. No internet, no batteries, zero cost.",
+        "lead": "A curated turnkey educational bundle designed for resource-constrained environments: refugee learning centres, village libraries, disaster relief hubs, and offline community spaces.",
+        "pedagogy": "Democratizing foundational education by removing technology dependencies. One ream of A4 paper can equip an entire classroom with literacy, numeracy, science, and recreational tools.",
+        "print_guide": "Batch-print single-sided in monochrome mode. Distribute lending cards to initiate volunteer-run lending libraries, and supply folded zines to establish reading circles."
+      },
+      "zh": {
+        "title": "公益机构、乡村学校与社区图书馆精选教育包（零成本 A4 基础包）",
+        "nav": "公益与图书馆包",
+        "description": "专为乡村教育工作者、社区图书角与低网络资源环境打造的开源教育包。无电无网、即印即用、零软件成本。",
+        "lead": "为资源受限环境精心遴选的即用型教育套件：乡村学校、基层图书室、应急救灾安置点与社区流动学堂的理想起点。",
+        "pedagogy": "通过消除数字技术壁垒让优质启蒙触手可及。只需一包普通 A4 纸，就能为一个班级或社区配齐基础算术、化学启蒙、手工空气动力学、图书借阅卡与经典文学小书。",
+        "print_guide": "使用黑白激光或热敏打印机批量单面输出。借阅卡可立即启动自愿借还图书角，口袋小书可直接开展共读活动。"
+      },
+      "fr": {
+        "title": "Kit de démarrage pour ONG, bibliothèques rurales et écoles",
+        "nav": "Pack ONG & Écoles",
+        "description": "Ensemble pédagogique essentiel sans connexion pour médiathèques de quartier, camps et écoles à faibles ressources matérielles.",
+        "lead": "Une sélection clé en main pour équiper un groupe d’élèves avec du matériel éducatif de base sur simple papier A4.",
+        "pedagogy": "L’éducation fondamentale accessible à tous, sans dépendance énergétique ni technologique.",
+        "print_guide": "Imprimer en série en mode noir et blanc économique sur papier standard 80 g/m²."
+      },
+      "es": {
+        "title": "Kit de inicio para ONG, bibliotecas comunitarias y escuelas rurales",
+        "nav": "Pack ONG y Bibliotecas",
+        "description": "Kit educativo libre y esencial para educadores en zonas sin internet, bibliotecas rurales y centros de acogida. Sin coste de software.",
+        "lead": "Un paquete completo para dotar a un aula de herramientas de matemáticas, lectura, ciencia y gestión de préstamo de libros.",
+        "pedagogy": "Democratizar el acceso al conocimiento eliminando las barreras del coste y la conectividad.",
+        "print_guide": "Impresión masiva a una cara en blanco y negro para optimizar costes de papel y tóner."
+      },
+      "sw": {
+        "title": "Kifurushi cha kuanzia cha mashirika, maktaba za jamii na shule za vijijini",
+        "nav": "Kifurushi cha Mashirika",
+        "description": "Zana muhimu za elimu bila mtandao kwa ajili ya walimu wa vijijini na maktaba za jamii. Bure kabisa bila gharama ya programu.",
+        "lead": "Mkusanyiko maalum wa zana za kuanzia darasani katika maeneo yenye changamoto za umeme na mtandao.",
+        "pedagogy": "Kufikisha elimu bora kwa kila mtoto bila kizuizi cha teknolojia ya kidijitali.",
+        "print_guide": "Chapisha kwa wingi kwa wino mweusi upande mmoja wa karatasi ya A4."
+      },
+      "pt": {
+        "title": "Kit inicial para ONGs, bibliotecas comunitárias e escolas do campo",
+        "nav": "Kit ONGs e Bibliotecas",
+        "description": "Kit educacional de código aberto para educadores populares, bibliotecas comunitárias e salas sem acesso à internet.",
+        "lead": "Um pacote educacional completo para ambientes com recursos limitados: alfabetização, ciências, matemática e organização de biblioteca.",
+        "pedagogy": "Democratização do saber prático sem exigir dispositivos digitais nem conexão contínua.",
+        "print_guide": "Imprima em lote em preto e branco no modo econômico. As fichas de empréstimo permitem organizar acervos imediatamente."
+      },
+      "ar": {
+        "title": "حزمة البداية للمنظمات غير الحكومية والمكتبات المجتمعية والمدارس الريفية",
+        "nav": "حزمة المبادرات والمكتبات",
+        "description": "حقيبة تعليمية مفتوحة المصدر للمعلمين في المناطق منخفضة الموارد ومخيمات الإغاثة. بدون إنترنت وبدون أي تكلفة.",
+        "lead": "مجموعة تعليمية متكاملة وجاهزة للطباعة توفر أدوات القراءة والحساب والعلوم للمناطق المحرومة من التقنية.",
+        "pedagogy": "إتاحة التعليم الأساسي للجميع وإلغاء الفجوة الرقمية من خلال الورق المطبوع البسيط والمجاني.",
+        "print_guide": "اطبع بالدفعات بالأبيض والأسود مع تفعيل وضع توفير الحبر على ورق A4 اقتصادي."
+      }
+    }
+  }
+]
