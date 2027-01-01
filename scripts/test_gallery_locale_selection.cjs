@@ -4,7 +4,7 @@ const cut=(a,b)=>source.slice(source.indexOf(a),source.indexOf(b,source.indexOf(
 const selection=cut('const canonical =','const categoryText =');
 const chrome=cut('function msgChrome()','const fold =');
 const change=cut("selector.addEventListener('change'","sort.addEventListener('change'");
-const all=['zh','en','fr','sw','es','ar','pt','ne','ha','am','bn','ur','ta','te','jv','mr','gu','kn','hi','as','mai','th','km','si','vi','uk','or','ml','mg','sn','fil','id','ceb','om','so','zu','universal'];
+const all=['zh','en','fr','sw','es','ar','pt','ne','ha','am','bn','ur','ta','te','jv','mr','gu','kn','hi','as','mai','th','km','si','vi','uk','or','ml','mg','sn','fil','id','ceb','om','so','zu','xh','universal'];
 function exercise({url='',saved={},prefs=['en'],expected,normalized,manual,available=all}){
  const state={};const key='awesome-a4.locale.v2';
  const stored=Object.fromEntries(Object.entries(saved).map(([k,v])=>[k==='ui'?key+'.ui':key,v]));
@@ -19,7 +19,7 @@ function exercise({url='',saved={},prefs=['en'],expected,normalized,manual,avail
  vm.createContext(context);
  vm.runInContext(selection+chrome+change+'\nmsgChrome();',context);
  assert.equal(selector.value,expected,JSON.stringify({url,saved,prefs}));
- const script={zh:'zh-Hans',ha:'ha-Latn',jv:'jv-Latn',mai:'mai-Deva',zu:'zu-Latn'};
+ const script={zh:'zh-Hans',ha:'ha-Latn',jv:'jv-Latn',mai:'mai-Deva',zu:'zu-Latn',xh:'xh-Latn'};
  const effective=expected==='universal'?(saved.ui||'en'):expected;
  assert.equal(db.documentElement.lang,script[effective]||effective);
  if(normalized) {const u=new URL(state.url); assert.equal(u.searchParams.get('lang'),normalized);assert.equal(u.hash,address.hash);assert.equal(u.searchParams.get('keep'),address.searchParams.get('keep'))}
@@ -56,6 +56,13 @@ const cases=[
  {url:'?lang=zu-Cyrl',prefs:['zu-Cyrl','ha-Arab'],expected:'en',normalized:'en'},
  {url:'?lang=zu-Latn',prefs:['fr'],available:['en','fr'],expected:'fr'},
  {url:'?lang=en',expected:'en',manual:'zu'},
+ {prefs:['xh-ZA','en'],expected:'xh'}, {prefs:['xh-Latn-ZA','en'],expected:'xh'},
+ {prefs:['xh-Cyrl-ZA','fr'],expected:'fr'}, {prefs:['xh-Arab','en'],expected:'en'},
+ {url:'?lang=xh-Latn-ZA',saved:{main:'zu'},expected:'xh',manual:'zu'},
+ {url:'?lang=xh-Arab-ZA&keep=1#anchor',prefs:['fr'],expected:'fr',normalized:'fr'},
+ {url:'?lang=xh-Cyrl',prefs:['xh-Cyrl','ha-Arab'],expected:'en',normalized:'en'},
+ {url:'?lang=xh-Latn',prefs:['fr'],available:['en','fr'],expected:'fr'},
+ {url:'?lang=zu',expected:'zu',manual:'xh'},
  ...all.filter(x=>x!=='universal').map(x=>({url:'?lang='+x,saved:{main:'fr'},expected:x,manual:'jv'}))
 ];
 for(const c of cases)exercise(c);
