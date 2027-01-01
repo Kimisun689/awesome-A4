@@ -96,7 +96,7 @@ function verifyPages(dir = '') {
     // Legacy source pages have their tracker versions aligned by stage_download_analytics.
     // The isiZulu, isiXhosa and Afrikaans source pages must already reference the current tracker; the shipped
     // site must match it on every PDF-bearing page.
-    if (staged || ['language-pilots/zu/index.html','language-pilots/xh/index.html','language-pilots/af/index.html'].includes(rel)) {
+    if (staged || ['language-pilots/zu/index.html','language-pilots/xh/index.html','language-pilots/af/index.html','language-pilots/nso/index.html'].includes(rel)) {
       assert.equal(scripts[0], home + tracker, 'Stale tracker on ' + rel);
     }
     pages++;
@@ -176,6 +176,29 @@ for(const id of afIds) {
   assert.deepEqual(mock(home,'af').fire('https://example.org/awesome-A4/'+full),[]);
   for(const privacy of [{navigator:{globalPrivacyControl:true}},{navigator:{doNotTrack:'1'}},{window:{doNotTrack:'1'}}]) {
     const blocked=mock(afPage,undefined,privacy,'af-Latn');
+    assert.deepEqual(blocked.events,[]);
+    assert.deepEqual(blocked.fire(href),[]);
+  }
+}
+// Sepedi: actual download paths and attribution for direct and regional tags.
+const nsoPage=home+'language-pilots/nso/';
+const nsoIds=['family-paper-symbol-bingo','paper-reading-reflection-cards','fold-a-reading-line-guide'];
+const nsoDirectory=mock(nsoPage,undefined,{},'nso-Latn');
+assert.deepEqual(nsoDirectory.events,[{kind:'page',lang:'nso'}]);
+assert.deepEqual(mock(home,'nso').events,[{kind:'page',lang:'nso'}]);
+assert.deepEqual(mock(home,'nso-Latn').events,[{kind:'page',lang:'nso'}]);
+assert.deepEqual(mock(home,'nso-Latn-ZA').events,[{kind:'page',lang:'nso'}]);
+for(const id of nsoIds) {
+  const href='assets/'+id+'.pdf';
+  const full='language-pilots/nso/'+href;
+  assert.deepEqual(nsoDirectory.fire(href), detailed('nso',id));
+  assert.deepEqual(mock(home,'zu').fire(full), detailed('nso',id));
+  assert.deepEqual(mock(home,'nso').fire(full+'?private=1#x'), detailed('nso',id));
+  assert.deepEqual(mock(home,'nso').fire(full.replace('/nso/','/zz/')),[]);
+  assert.deepEqual(mock(home,'nso').fire(full.replace(/\.pdf$/,'_invalid.pdf')),[]);
+  assert.deepEqual(mock(home,'nso').fire('https://example.org/awesome-A4/'+full),[]);
+  for(const privacy of [{navigator:{globalPrivacyControl:true}},{navigator:{doNotTrack:'1'}},{window:{doNotTrack:'1'}}]) {
+    const blocked=mock(nsoPage,undefined,privacy,'nso-Latn');
     assert.deepEqual(blocked.events,[]);
     assert.deepEqual(blocked.fire(href),[]);
   }

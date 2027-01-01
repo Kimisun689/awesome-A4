@@ -37,6 +37,68 @@ READING_CIRCLE_LABEL = {
     "pt": "Imprima uma atividade de leitura em grupo",
     "ar": "اطبع نشاطًا للقراءة الجماعية",
 }
+# Descriptive titles and practical guidance for an existing six-page CC0 card set.
+# Derived from the checked-in seven published PDF editions; not new printables.
+BEDTIME_GUIDE = {'en': ('48 Printable Bedtime Conversation Cards (Free A4 PDF)',
+        '48 family conversation prompts on six single-sided black-and-white A4 sheets, eight cards per sheet. Print '
+        'only the theme you want; no cutting is necessary.',
+        'How to use Pick a Card Tonight',
+        ['Let the child pick a question. The adult answers first, then the child can answer, point or pass. Listen '
+         'without judging or scoring.',
+         'If a topic is difficult, ask whether the child wants you to listen or think it through together.',
+         'For groups, choose light questions; skip names and private details, and do not record answers. Anyone can '
+         'pass.']),
+ 'zh': ('亲子睡前聊天卡｜48张免费A4可打印提问卡',
+        '48张家庭聊天卡，分为6组，每组8张、1页A4。黑白单面，只打印想玩的那一组，不剪也能指着玩。',
+        '《今晚聊一张》怎么玩',
+        ['孩子选一个问题，大人先答，再换孩子。孩子可以说、可以指，也可以跳过。先听完，不评价、不打分。',
+         '如果聊到烦心事，先问孩子是希望你听，还是一起想办法。',
+         '多人活动只选轻松题，不说姓名或私事，不记录答案。谁都可以跳过。']),
+ 'fr': ('48 cartes de conversation du soir en famille à imprimer gratuitement',
+        '48 questions en six thèmes de huit cartes, sur six feuilles A4 en noir et blanc, à imprimer au recto '
+        'seulement. Imprimez seulement le thème choisi ; découper est facultatif.',
+        'Comment utiliser « Une carte pour ce soir »',
+        ['L’enfant choisit une question. L’adulte répond d’abord ; l’enfant peut ensuite répondre, montrer ou passer. '
+         'Écoutez sans juger ni attribuer de points.',
+         'Si un sujet est difficile, demandez à l’enfant s’il souhaite être écouté ou réfléchir avec vous.',
+         'En groupe, choisissez des questions légères, sans noms ni détails privés ; ne consignez ni n’enregistrez les '
+         'réponses. Tout le monde peut passer.']),
+ 'es': ('48 tarjetas de conversación familiar antes de dormir para imprimir gratis',
+        '48 preguntas en seis grupos de ocho tarjetas, en seis hojas A4 en blanco y negro, por una sola cara. Imprime '
+        'solo el grupo que quieras; no hace falta recortar.',
+        'Cómo usar «Elige una tarjeta esta noche»',
+        ['El niño elige una pregunta. El adulto responde primero; después, el niño puede responder, señalar o pasar. '
+         'Escuchen sin juzgar ni puntuar.',
+         'Si algo le preocupa, pregunta si prefiere que lo escuches o que piensen juntos.',
+         'En grupo, elijan preguntas ligeras, omitan nombres y datos privados y no anoten ni graben las respuestas. '
+         'Cualquiera puede pasar.']),
+ 'pt': ('48 cartas de conversa em família antes de dormir para imprimir grátis',
+        '48 perguntas em seis grupos de oito cartas, em seis folhas A4, em preto e branco, em uma só face. Imprima '
+        'apenas o grupo desejado; não é preciso recortar.',
+        'Como usar «Uma carta para esta noite»',
+        ['A criança escolhe uma pergunta. O adulto responde primeiro; depois, a criança pode responder, apontar ou '
+         'passar. Escutem sem julgar nem dar notas.',
+         'Se algo incomodar, pergunte se ela quer que você escute ou que vocês pensem juntos.',
+         'Em grupo, usem perguntas leves, sem nomes nem detalhes pessoais; não anotem nem gravem as respostas. '
+         'Qualquer pessoa pode passar.']),
+ 'sw': ('Kadi 48 za mazungumzo ya familia kabla ya kulala za kuchapisha bure',
+        'Maswali 48 katika makundi sita ya kadi nane, kwenye kurasa sita za A4, kwa rangi nyeusi na nyeupe, upande '
+        'mmoja. Chapisha kundi unalotaka tu; si lazima kukata.',
+        'Jinsi ya kutumia «Chagua Kadi Moja Leo Usiku»',
+        ['Mtoto anachagua swali. Mtu mzima anajibu kwanza; kisha mtoto anaweza kujibu, kuonyesha au kuruka kadi. '
+         'Sikilizeni bila kuhukumu wala kutoa alama.',
+         'Jambo likimsumbua mtoto, muulize kama anataka umsikilize au mfikirie pamoja.',
+         'Katika kikundi, chagueni maswali mepesi, msitaje majina au mambo ya faragha, wala msiandike wala kurekodi '
+         'majibu. Mtu yeyote anaweza kuruka kadi.']),
+ 'ar': ('٤٨ بطاقة حوار عائلية قبل النوم للطباعة مجانًا',
+        '٤٨ سؤالًا في ست مجموعات من ثماني بطاقات، على ست ورقات A4 بالأبيض والأسود وعلى وجه واحد. اطبع المجموعة التي '
+        'تريدها فقط؛ لا حاجة إلى القص.',
+        'كيفية استخدام «اختر بطاقة هذا المساء»',
+        ['يختار الطفل سؤالًا ويجيب الكبير أولًا، ثم يمكن للطفل أن يجيب أو يشير أو يتجاوز. استمعوا من دون أحكام أو '
+         'درجات.',
+         'إذا كان الموضوع صعبًا، فاسأل الطفل إن كان يريد أن تستمع إليه أم أن تفكرا معًا.',
+         'في المجموعة اختاروا أسئلة خفيفة وتجنبوا الأسماء والتفاصيل الخاصة ولا تسجلوا الإجابات. يمكن لأي شخص '
+         'التجاوز.'])}
 SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{0,95}$", re.I)
 RTL = {"ar", "fa", "he", "ur"}
 
@@ -189,7 +251,12 @@ def build_discovery(root, catalog):
                 continue
             image=asset(root,ed.get("preview"),".png")
             source=asset(root,item["path"]+"/sources.md",".md")
-            book[lang]=dict(path=f"works/{slug}/{lang}/",title=title,desc=summary,
+            guide = None
+            if (slug == "take-turns-listening-with-bedtime-cards" and
+                    not universal and item.get("pages") == 6 and item.get("print_mode") == "single-sided"):
+                title, summary, heading, paragraphs = BEDTIME_GUIDE[lang]
+                guide = (heading, paragraphs)
+            book[lang]=dict(path=f"works/{slug}/{lang}/",title=title,desc=summary, guide=guide,
                             instructions=instructions,pdf=pdf,image=image,universal=universal,
                             size=f"{max(1, round((root / pdf).stat().st_size / 1024))} KiB",
                             source=REPO+"blob/main/"+source if source else REPO+"tree/main/"+quote(item["path"],safe="/-._"))
@@ -214,6 +281,9 @@ def build_discovery(root, catalog):
                 fact.append(w[10])
             facts="".join(f"<li>{h(term)}</li>" for term in fact)
             text=(f'<section><h2>{h(w[5])}</h2><p>{h(v["instructions"])}</p></section>' if v["instructions"] else "")
+            if v["guide"]:
+                heading, paragraphs = v["guide"]
+                text += f'<section><h2>{h(heading)}</h2><ol>' + "".join(f'<li>{h(line)}</li>' for line in paragraphs) + '</ol></section>'
             preview=(f'<figure class="discovery-preview"><img src="{up}{h(v["image"])}" alt="{h(w[11])}" loading="lazy" decoding="async"></figure>' if v["image"] else "")
             tools = page_tools(paths,lang,up,exact,v["title"])
             display_name=public_credits.get(slug)

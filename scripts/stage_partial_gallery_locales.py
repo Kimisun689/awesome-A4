@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 
 PARTIAL = {
+    "nso": ("Sepedi", "Lenaneo le bonolo", "Leka go bula kgoboketšo gape", "A4 · bogolo bja nnete · letlakala le tee"),
     "af": ("Afrikaans", "Eenvoudige lys", "Probeer die versameling weer laai", "A4 · werklike grootte · een bladsy"),
     "xh": ("isiXhosa", "Uluhlu olulula", "Zama ukulayisha ingqokelela kwakhona", "A4 · Ubungakanani bokwenene · Iphepha elinye"),
     "zu": ("isiZulu", "Uhlu olulula", "Zama ukulayisha iqoqo futhi", "A4 · Usayizi wangempela · Ikhasi elilodwa"),

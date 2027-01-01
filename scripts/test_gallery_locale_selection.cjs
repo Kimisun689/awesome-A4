@@ -4,7 +4,7 @@ const cut=(a,b)=>source.slice(source.indexOf(a),source.indexOf(b,source.indexOf(
 const selection=cut('const canonical =','const categoryText =');
 const chrome=cut('function msgChrome()','const fold =');
 const change=cut("selector.addEventListener('change'","sort.addEventListener('change'");
-const all=['zh','en','fr','sw','es','ar','pt','ne','ha','am','bn','ur','ta','te','jv','mr','gu','kn','hi','as','mai','th','km','si','vi','uk','or','ml','mg','sn','fil','id','ceb','om','so','zu','xh','af','universal'];
+const all=['zh','en','fr','sw','es','ar','pt','ne','ha','am','bn','ur','ta','te','jv','mr','gu','kn','hi','as','mai','th','km','si','vi','uk','or','ml','mg','sn','fil','id','ceb','om','so','zu','xh','af','nso','universal'];
 function exercise({url='',saved={},prefs=['en'],expected,normalized,manual,available=all}){
  const state={};const key='awesome-a4.locale.v2';
  const stored=Object.fromEntries(Object.entries(saved).map(([k,v])=>[k==='ui'?key+'.ui':key,v]));
@@ -19,7 +19,7 @@ function exercise({url='',saved={},prefs=['en'],expected,normalized,manual,avail
  vm.createContext(context);
  vm.runInContext(selection+chrome+change+'\nmsgChrome();',context);
  assert.equal(selector.value,expected,JSON.stringify({url,saved,prefs}));
- const script={zh:'zh-Hans',ha:'ha-Latn',jv:'jv-Latn',mai:'mai-Deva',zu:'zu-Latn',xh:'xh-Latn',af:'af-Latn'};
+ const script={zh:'zh-Hans',ha:'ha-Latn',jv:'jv-Latn',mai:'mai-Deva',zu:'zu-Latn',xh:'xh-Latn',af:'af-Latn',nso:'nso-Latn'};
  const effective=expected==='universal'?(saved.ui||'en'):expected;
  assert.equal(db.documentElement.lang,script[effective]||effective);
  if(normalized) {const u=new URL(state.url); assert.equal(u.searchParams.get('lang'),normalized);assert.equal(u.hash,address.hash);assert.equal(u.searchParams.get('keep'),address.searchParams.get('keep'))}
@@ -70,6 +70,13 @@ const cases=[
  {url:'?lang=af-Cyrl',prefs:['af-Cyrl','ha-Arab'],expected:'en',normalized:'en'},
  {url:'?lang=af-Latn',prefs:['fr'],available:['en','fr'],expected:'fr'},
  {url:'?lang=zu',expected:'zu',manual:'af'},
+ {prefs:['nso-ZA','en'],expected:'nso'}, {prefs:['nso-Latn-ZA','en'],expected:'nso'},
+ {prefs:['nso-Cyrl-ZA','fr'],expected:'fr'}, {prefs:['nso-Arab','en'],expected:'en'},
+ {url:'?lang=nso-Latn-ZA',saved:{main:'zu'},expected:'nso',manual:'zu'},
+ {url:'?lang=nso-Arab-ZA&keep=1#anchor',prefs:['fr'],expected:'fr',normalized:'fr'},
+ {url:'?lang=nso-Cyrl',prefs:['nso-Cyrl','ha-Arab'],expected:'en',normalized:'en'},
+ {url:'?lang=nso-Latn',prefs:['fr'],available:['en','fr'],expected:'fr'},
+ {url:'?lang=zu',expected:'zu',manual:'nso'},
  ...all.filter(x=>x!=='universal').map(x=>({url:'?lang='+x,saved:{main:'fr'},expected:x,manual:'jv'}))
 ];
 for(const c of cases)exercise(c);
@@ -102,5 +109,9 @@ coverageCase({lang:'af',filtered:1});
 coverageCase({lang:'af',likesState:'offline',filtered:0});
 coverageCase({lang:'af',loaded:false,expectedVisible:false,count:0});
 coverageCase({lang:'af',partialFlag:false,expectedVisible:false});
+coverageCase({lang:'nso',filtered:1});
+coverageCase({lang:'nso',likesState:'offline',filtered:0});
+coverageCase({lang:'nso',loaded:false,expectedVisible:false,count:0});
+coverageCase({lang:'nso',partialFlag:false,expectedVisible:false});
 coverageCase({lang:'universal',expectedVisible:false});
-console.log('PASS 11 unified-gallery coverage disclosure states, actual locale strings and separate likes status');
+console.log('PASS 15 unified-gallery coverage disclosure states, actual locale strings and separate likes status');
