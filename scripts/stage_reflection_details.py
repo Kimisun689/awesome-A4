@@ -1,4 +1,4 @@
-"""Add two reviewed reading-reflection details to the pending staged Pages plan."""
+"""Add four reviewed reading-reflection details to the pending staged Pages plan."""
 import hashlib
 import json
 import re
@@ -16,11 +16,13 @@ from stage_partial_gallery_locales import pilot_items
 WORK = "paper-reading-reflection-cards"
 CATEGORY = "05-productivity-templates"
 TARGETS = {
+    "zu": ("zu-Latn", "isiZulu", "Ulimi", "Landa i-PDF", "Isikele nepeni", "2b60d21ee2ef0bc718e625e5c579e268311595d7634bfaa1c62af0cdae511b52"),
+    "xh": ("xh-Latn", "isiXhosa", "Ulwimi", "Khuphela i-PDF", "Isikere nepeni", "a85bd4d35f6a209a4cfedc7f7bb7660682a63a0cb06ddc5d15e950164d4d3574"),
     "mg": ("mg-Latn", "Malagasy", "Fiteny", "Ampidino ny PDF", "Hety sy penina", "d6c7110b20a1330aaadb37980c2a27ac7f344bafeb75cf5f180452664abb600f"),
     "so": ("so-Latn", "Af-Soomaali", "Luqad", "Soo dejiso PDF", "Maqas iyo qalin", "ea4ee11feed27cdae270d5b0b7c0c66175ea635a6514e282cfaea4ce03f637cb"),
 }
 ROUTES = {k:f"works/{WORK}/{k}/" for k in (*CORE,*TARGETS)}
-# Both additional languages have valid ISO 639-1 Google hreflang codes.
+# All additional languages have valid ISO 639-1 Google hreflang codes.
 ALTS = ROUTES
 
 def check_row(row, locale):
@@ -41,7 +43,7 @@ def language_link(k, current):
 
 def validate_dir(text, locale):
     parsed = _PilotLinks(text)
-    require(parsed.lang == {"mg":"mg","so":"so-Latn"}[locale] and not parsed.noindex
+    require(parsed.lang == {"mg":"mg","so":"so-Latn","zu":"zu-Latn","xh":"xh-Latn"}[locale] and not parsed.noindex
             and parsed.canonicals == [ORIGIN + f"language-pilots/{locale}/"], "Wrong/not public reflection directory")
     chunks = list(re.finditer(r"<article>(.*?)</article>", text, re.S))
     target = [m for m in chunks if f'href="assets/{WORK}.pdf"' in m.group()]
@@ -157,7 +159,7 @@ def extend(site, bingo_changes, *, copies=None):
         ET.SubElement(ET.SubElement(root,f"{{{NS}}}url"),f"{{{NS}}}loc").text=ORIGIN+ROUTES[k]
     put(sitemap,ET.tostring(root,encoding="utf-8",xml_declaration=True))
     expected={site/ROUTES[k]/"index.html" for k in ROUTES} | {site/f"gallery-data-v1/{k}.json" for k in TARGETS} | {site/f"language-pilots/{k}/index.html" for k in TARGETS} | {sitemap}
-    require(touched==expected and len(touched)==14,"Unexpected reflection plan")
+    require(touched==expected and len(touched)==20,"Unexpected reflection plan")
     # The only overlap with bingo's plan is the Somali shard/directory and
     # sitemap. Preserve its already-planned alterations through pending reads.
     overlap=set(bingo_changes)&touched

@@ -58,5 +58,65 @@
       ]
     ],
     "disclosure": "Waxaa lagu turjumay caawinta AI; weli qof Af-Soomaaligu afkiisa hooyo yahay dib uma eegin."
+  },
+  "zu": {
+    "lang": "zu-Latn",
+    "name": "isiZulu",
+    "how": "Cabanga kancane ngemva kokufunda",
+    "preview": "Buka ikhasi lonke",
+    "back": "Iqoqo lesiZulu",
+    "lead": "Khetha ikhadi. Bhala noma udwebe. Yabelana kuphela uma uthanda.",
+    "instructions": "Phrinta iphepha elilodwa le-A4 ngosayizi wangempela (100%), ohlangothini olulodwa, ngomnyama nokumhlophe. Sika ulandele imigqa enqamukile, bese ukhetha ikhadi ngemva kokufunda.",
+    "example": "Isibonelo: UMia ushiya isikhafu sakhe esibomvu ebhentshini. Lowo mniningwane ungenza ngicabange ukuthi wahamba ephuthuma.",
+    "label": "Isihloko salokho okufundile (uma uthanda)",
+    "cards": [
+      [
+        "Qaphela umniningwane",
+        "Yimuphi umniningwane omncane owuqaphelile? Ukutshele ukuthini?"
+      ],
+      [
+        "Gcina igama",
+        "Bhala igama ofuna ukulikhumbula. Lingasho ukuthini lapha?"
+      ],
+      [
+        "Buza umbuzo",
+        "Yini obungayibuza umlingiswa noma umbhali? Kungani?"
+      ],
+      [
+        "Xhumanisa nokunye",
+        "Kukukhumbuzani lokhu? Dweba noma ubhale ukuthi kuhlobana kanjani."
+      ]
+    ],
+    "disclosure": "Kuhunyushwe ngosizo lwe-AI; akukabuyekezwa ngumuntu okhuluma isiZulu njengolimi lwakhe lwebele."
+  },
+  "xh": {
+    "lang": "xh-Latn",
+    "name": "isiXhosa",
+    "how": "Cinga kancinci emva kokufunda",
+    "preview": "Jonga iphepha lonke",
+    "back": "Ingqokelela yesiXhosa",
+    "lead": "Khetha ikhadi. Bhala okanye uzobe. Yabelana kuphela xa ufuna.",
+    "instructions": "Shicilela iphepha elinye le-A4 ngobukhulu balo bokwenene (100%), kwicala elinye, ngemibala emnyama nemhlophe. Sika ulandele imigca eqhawukileyo, uze ukhethe ikhadi emva kokufunda.",
+    "example": "Umzekelo: UMia ushiya isikhafu sakhe esibomvu ebhentshini. Le nkcukacha indenza ndicinge ukuba uhambe engxamile.",
+    "label": "Isihloko sento oyifundileyo (xa uthanda)",
+    "cards": [
+      [
+        "Qaphela inkcukacha",
+        "Yeyiphi inkcukacha encinci oyiqapheleyo? Ikuxelele ntoni?"
+      ],
+      [
+        "Gcina igama",
+        "Bhala igama ofuna ukulikhumbula. Linokuthetha ntoni apha?"
+      ],
+      [
+        "Buza umbuzo",
+        "Ungambuza ntoni umlinganiswa okanye umbhali? Kutheni?"
+      ],
+      [
+        "Nxulumanisa nokunye",
+        "Oku kukukhumbuza ntoni? Zoba okanye ubhale unxulumano."
+      ]
+    ],
+    "disclosure": "Iguqulelwe ngoncedo lwe-AI; ayikahlolwa ngumntu othetha isiXhosa njengolwimi lwakhe lweenkobe."
   }
 }
