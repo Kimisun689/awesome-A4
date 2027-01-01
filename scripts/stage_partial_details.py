@@ -165,7 +165,8 @@ def prepare(site):
     changes[sitemap] = ET.tostring(root, encoding="utf-8", xml_declaration=True)
     require(len(changes) == 14, "Unexpected candidate path count")
     from stage_reflection_details import extend
-    return extend(site, changes)
+    from stage_bridge_details import extend as extend_bridge
+    return extend_bridge(site, extend(site, changes))
 
 def rollback(originals):
     for f, b in originals.items():
