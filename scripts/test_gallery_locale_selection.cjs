@@ -67,3 +67,29 @@ const cases=[
 ];
 for(const c of cases)exercise(c);
 console.log('PASS',cases.length,'script selection, explicit URL, saved preferences, DOM label/lang, manual navigation cases');
+
+// The unified gallery uses a separate coverage notice, not the likes-status message.
+const localeContext={window:{}};
+vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../docs/gallery-locales.js'),'utf8'),localeContext);
+const actualLocales=localeContext.window.A4_LOCALES;
+assert.match(fs.readFileSync(require('node:path').join(__dirname,'../docs/index.html'),'utf8'),/<p id="locale-coverage"[^>]*hidden/);
+function coverageCase({lang,partialFlag=true,count=3,loaded=true,likesState='ready',filtered=0,expectedVisible=true}){
+ const nodes=Object.fromEntries(['locale-coverage','likes-status','result-count','empty','empty-title','empty-copy','clear'].map(id=>[id,{hidden:true,textContent:''}]));
+ const items=Array.from({length:count},(_,i)=>({id:String(i),editions:{[lang]:{pdf:'test.pdf'}}}));
+ const context={lang,lastLang:lang==='universal'?'xh':lang,base:s=>s.split('-')[0],pilotCodes:new Set(all.filter(x=>!['en','zh','fr','es','sw','ar','pt','universal'].includes(x))),manifest:{locales:{[lang]:{partial:partialFlag},xh:{partial:partialFlag}}},locales:actualLocales,discovery:null,catalog:loaded?{}:null,items,likesState,loading:false,errorMessage:'',category:'all',order:'editorial',search:{value:filtered?'search':''},pageView:null,pageList:[],pageShown:0,voteRevision:0,document:{activeElement:null},gallery:{replaceChildren(){},setAttribute(){}},$:(id)=>nodes[id],resetPages(){},chooseList(){return items.slice(0,filtered)},appendPage(){},syncPager(){},Intl};
+ vm.createContext(context);
+ vm.runInContext(cut('const ui =','const native =')+cut('const interpolateCount =','function chooseList()')+cut('function paintStatus()','const PAGE_SIZE=')+cut('function paint()','async function loadLikes(')+'\npaint();',context);
+ const n=nodes['locale-coverage'];
+ assert.equal(n.hidden,!expectedVisible);
+ assert.equal(n.textContent,expectedVisible?actualLocales.chrome[lang].partialCoverage.replace('{n}',new Intl.NumberFormat(lang).format(count)):'');
+ if(expectedVisible){assert.match(n.textContent,/AI/);assert.ok(!n.textContent.includes('{n}'))}
+ if(likesState==='offline')assert.equal(nodes['likes-status'].textContent,actualLocales.chrome[lang].unavailable);
+}
+coverageCase({lang:'xh',filtered:1});
+coverageCase({lang:'xh',likesState:'offline',filtered:0});
+coverageCase({lang:'zu',filtered:0});
+coverageCase({lang:'xh',loaded:false,expectedVisible:false,count:0});
+coverageCase({lang:'xh',partialFlag:false,expectedVisible:false});
+coverageCase({lang:'en',partialFlag:false,expectedVisible:false});
+coverageCase({lang:'universal',expectedVisible:false});
+console.log('PASS 7 unified-gallery coverage disclosure states, actual locale strings and separate likes status');
