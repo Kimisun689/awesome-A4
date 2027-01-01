@@ -4,7 +4,7 @@ const cut=(a,b)=>source.slice(source.indexOf(a),source.indexOf(b,source.indexOf(
 const selection=cut('const canonical =','const categoryText =');
 const chrome=cut('function msgChrome()','const fold =');
 const change=cut("selector.addEventListener('change'","sort.addEventListener('change'");
-const all=['zh','en','fr','sw','es','ar','pt','ne','ha','am','bn','ur','ta','te','jv','mr','gu','kn','hi','as','mai','th','km','si','vi','uk','or','ml','mg','sn','fil','id','ceb','om','so','zu','xh','universal'];
+const all=['zh','en','fr','sw','es','ar','pt','ne','ha','am','bn','ur','ta','te','jv','mr','gu','kn','hi','as','mai','th','km','si','vi','uk','or','ml','mg','sn','fil','id','ceb','om','so','zu','xh','af','universal'];
 function exercise({url='',saved={},prefs=['en'],expected,normalized,manual,available=all}){
  const state={};const key='awesome-a4.locale.v2';
  const stored=Object.fromEntries(Object.entries(saved).map(([k,v])=>[k==='ui'?key+'.ui':key,v]));
@@ -19,7 +19,7 @@ function exercise({url='',saved={},prefs=['en'],expected,normalized,manual,avail
  vm.createContext(context);
  vm.runInContext(selection+chrome+change+'\nmsgChrome();',context);
  assert.equal(selector.value,expected,JSON.stringify({url,saved,prefs}));
- const script={zh:'zh-Hans',ha:'ha-Latn',jv:'jv-Latn',mai:'mai-Deva',zu:'zu-Latn',xh:'xh-Latn'};
+ const script={zh:'zh-Hans',ha:'ha-Latn',jv:'jv-Latn',mai:'mai-Deva',zu:'zu-Latn',xh:'xh-Latn',af:'af-Latn'};
  const effective=expected==='universal'?(saved.ui||'en'):expected;
  assert.equal(db.documentElement.lang,script[effective]||effective);
  if(normalized) {const u=new URL(state.url); assert.equal(u.searchParams.get('lang'),normalized);assert.equal(u.hash,address.hash);assert.equal(u.searchParams.get('keep'),address.searchParams.get('keep'))}
@@ -63,6 +63,13 @@ const cases=[
  {url:'?lang=xh-Cyrl',prefs:['xh-Cyrl','ha-Arab'],expected:'en',normalized:'en'},
  {url:'?lang=xh-Latn',prefs:['fr'],available:['en','fr'],expected:'fr'},
  {url:'?lang=zu',expected:'zu',manual:'xh'},
+ {prefs:['af-ZA','en'],expected:'af'}, {prefs:['af-Latn-ZA','en'],expected:'af'},
+ {prefs:['af-Cyrl-ZA','fr'],expected:'fr'}, {prefs:['af-Arab','en'],expected:'en'},
+ {url:'?lang=af-Latn-ZA',saved:{main:'zu'},expected:'af',manual:'zu'},
+ {url:'?lang=af-Arab-ZA&keep=1#anchor',prefs:['fr'],expected:'fr',normalized:'fr'},
+ {url:'?lang=af-Cyrl',prefs:['af-Cyrl','ha-Arab'],expected:'en',normalized:'en'},
+ {url:'?lang=af-Latn',prefs:['fr'],available:['en','fr'],expected:'fr'},
+ {url:'?lang=zu',expected:'zu',manual:'af'},
  ...all.filter(x=>x!=='universal').map(x=>({url:'?lang='+x,saved:{main:'fr'},expected:x,manual:'jv'}))
 ];
 for(const c of cases)exercise(c);
@@ -82,7 +89,7 @@ function coverageCase({lang,partialFlag=true,count=3,loaded=true,likesState='rea
  const n=nodes['locale-coverage'];
  assert.equal(n.hidden,!expectedVisible);
  assert.equal(n.textContent,expectedVisible?actualLocales.chrome[lang].partialCoverage.replace('{n}',new Intl.NumberFormat(lang).format(count)):'');
- if(expectedVisible){assert.match(n.textContent,/AI/);assert.ok(!n.textContent.includes('{n}'))}
+ if(expectedVisible){assert.match(n.textContent,lang==='af'?/KI/:/AI/);assert.ok(!n.textContent.includes('{n}'))}
  if(likesState==='offline')assert.equal(nodes['likes-status'].textContent,actualLocales.chrome[lang].unavailable);
 }
 coverageCase({lang:'xh',filtered:1});
@@ -91,5 +98,9 @@ coverageCase({lang:'zu',filtered:0});
 coverageCase({lang:'xh',loaded:false,expectedVisible:false,count:0});
 coverageCase({lang:'xh',partialFlag:false,expectedVisible:false});
 coverageCase({lang:'en',partialFlag:false,expectedVisible:false});
+coverageCase({lang:'af',filtered:1});
+coverageCase({lang:'af',likesState:'offline',filtered:0});
+coverageCase({lang:'af',loaded:false,expectedVisible:false,count:0});
+coverageCase({lang:'af',partialFlag:false,expectedVisible:false});
 coverageCase({lang:'universal',expectedVisible:false});
-console.log('PASS 7 unified-gallery coverage disclosure states, actual locale strings and separate likes status');
+console.log('PASS 11 unified-gallery coverage disclosure states, actual locale strings and separate likes status');

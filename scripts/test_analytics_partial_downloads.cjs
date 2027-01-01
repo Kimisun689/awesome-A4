@@ -94,9 +94,9 @@ function verifyPages(dir = '') {
       m => new URL(m[1], home + rel).href);
     assert.equal(scripts.length, 1, 'Expected one tracker on ' + rel);
     // Legacy source pages have their tracker versions aligned by stage_download_analytics.
-    // The isiZulu and isiXhosa source pages must already reference the current tracker; the shipped
+    // The isiZulu, isiXhosa and Afrikaans source pages must already reference the current tracker; the shipped
     // site must match it on every PDF-bearing page.
-    if (staged || ['language-pilots/zu/index.html','language-pilots/xh/index.html'].includes(rel)) {
+    if (staged || ['language-pilots/zu/index.html','language-pilots/xh/index.html','language-pilots/af/index.html'].includes(rel)) {
       assert.equal(scripts[0], home + tracker, 'Stale tracker on ' + rel);
     }
     pages++;
@@ -153,6 +153,29 @@ for(const id of xhIds) {
   assert.deepEqual(mock(home,'xh').fire('https://example.org/awesome-A4/'+full),[]);
   for(const privacy of [{navigator:{globalPrivacyControl:true}},{navigator:{doNotTrack:'1'}},{window:{doNotTrack:'1'}}]) {
     const blocked=mock(xhPage,undefined,privacy,'xh-Latn');
+    assert.deepEqual(blocked.events,[]);
+    assert.deepEqual(blocked.fire(href),[]);
+  }
+}
+// Afrikaans: actual download paths and attribution for direct and regional tags.
+const afPage=home+'language-pilots/af/';
+const afIds=['family-paper-symbol-bingo','paper-reading-reflection-cards','fold-a-reading-line-guide'];
+const afDirectory=mock(afPage,undefined,{},'af-Latn');
+assert.deepEqual(afDirectory.events,[{kind:'page',lang:'af'}]);
+assert.deepEqual(mock(home,'af').events,[{kind:'page',lang:'af'}]);
+assert.deepEqual(mock(home,'af-Latn').events,[{kind:'page',lang:'af'}]);
+assert.deepEqual(mock(home,'af-Latn-ZA').events,[{kind:'page',lang:'af'}]);
+for(const id of afIds) {
+  const href='assets/'+id+'.pdf';
+  const full='language-pilots/af/'+href;
+  assert.deepEqual(afDirectory.fire(href), detailed('af',id));
+  assert.deepEqual(mock(home,'zu').fire(full), detailed('af',id));
+  assert.deepEqual(mock(home,'af').fire(full+'?private=1#x'), detailed('af',id));
+  assert.deepEqual(mock(home,'af').fire(full.replace('/af/','/zz/')),[]);
+  assert.deepEqual(mock(home,'af').fire(full.replace(/\.pdf$/,'_invalid.pdf')),[]);
+  assert.deepEqual(mock(home,'af').fire('https://example.org/awesome-A4/'+full),[]);
+  for(const privacy of [{navigator:{globalPrivacyControl:true}},{navigator:{doNotTrack:'1'}},{window:{doNotTrack:'1'}}]) {
+    const blocked=mock(afPage,undefined,privacy,'af-Latn');
     assert.deepEqual(blocked.events,[]);
     assert.deepEqual(blocked.fire(href),[]);
   }
