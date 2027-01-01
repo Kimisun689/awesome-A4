@@ -4,7 +4,7 @@ const cut=(a,b)=>source.slice(source.indexOf(a),source.indexOf(b,source.indexOf(
 const selection=cut('const canonical =','const categoryText =');
 const chrome=cut('function msgChrome()','const fold =');
 const change=cut("selector.addEventListener('change'","sort.addEventListener('change'");
-const all=['zh','en','fr','sw','es','ar','pt','ne','ha','am','bn','ur','ta','te','jv','mr','gu','kn','hi','as','mai','th','km','si','vi','uk','or','ml','mg','sn','fil','id','ceb','om','so','zu','universal'];
+const all=['zh','en','fr','sw','es','ar','pt','ne','ha','am','bn','ur','ta','te','jv','mr','gu','kn','hi','as','mai','th','km','si','vi','uk','or','ml','mg','sn','fil','id','ceb','om','so','zu','xh','universal'];
 function exercise({url='',saved={},prefs=['en'],expected,normalized,manual,available=all}){
  const state={};const key='awesome-a4.locale.v2';
  const stored=Object.fromEntries(Object.entries(saved).map(([k,v])=>[k==='ui'?key+'.ui':key,v]));
@@ -19,7 +19,7 @@ function exercise({url='',saved={},prefs=['en'],expected,normalized,manual,avail
  vm.createContext(context);
  vm.runInContext(selection+chrome+change+'\nmsgChrome();',context);
  assert.equal(selector.value,expected,JSON.stringify({url,saved,prefs}));
- const script={zh:'zh-Hans',ha:'ha-Latn',jv:'jv-Latn',mai:'mai-Deva',zu:'zu-Latn'};
+ const script={zh:'zh-Hans',ha:'ha-Latn',jv:'jv-Latn',mai:'mai-Deva',zu:'zu-Latn',xh:'xh-Latn'};
  const effective=expected==='universal'?(saved.ui||'en'):expected;
  assert.equal(db.documentElement.lang,script[effective]||effective);
  if(normalized) {const u=new URL(state.url); assert.equal(u.searchParams.get('lang'),normalized);assert.equal(u.hash,address.hash);assert.equal(u.searchParams.get('keep'),address.searchParams.get('keep'))}
@@ -56,7 +56,40 @@ const cases=[
  {url:'?lang=zu-Cyrl',prefs:['zu-Cyrl','ha-Arab'],expected:'en',normalized:'en'},
  {url:'?lang=zu-Latn',prefs:['fr'],available:['en','fr'],expected:'fr'},
  {url:'?lang=en',expected:'en',manual:'zu'},
+ {prefs:['xh-ZA','en'],expected:'xh'}, {prefs:['xh-Latn-ZA','en'],expected:'xh'},
+ {prefs:['xh-Cyrl-ZA','fr'],expected:'fr'}, {prefs:['xh-Arab','en'],expected:'en'},
+ {url:'?lang=xh-Latn-ZA',saved:{main:'zu'},expected:'xh',manual:'zu'},
+ {url:'?lang=xh-Arab-ZA&keep=1#anchor',prefs:['fr'],expected:'fr',normalized:'fr'},
+ {url:'?lang=xh-Cyrl',prefs:['xh-Cyrl','ha-Arab'],expected:'en',normalized:'en'},
+ {url:'?lang=xh-Latn',prefs:['fr'],available:['en','fr'],expected:'fr'},
+ {url:'?lang=zu',expected:'zu',manual:'xh'},
  ...all.filter(x=>x!=='universal').map(x=>({url:'?lang='+x,saved:{main:'fr'},expected:x,manual:'jv'}))
 ];
 for(const c of cases)exercise(c);
 console.log('PASS',cases.length,'script selection, explicit URL, saved preferences, DOM label/lang, manual navigation cases');
+
+// The unified gallery uses a separate coverage notice, not the likes-status message.
+const localeContext={window:{}};
+vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../docs/gallery-locales.js'),'utf8'),localeContext);
+const actualLocales=localeContext.window.A4_LOCALES;
+assert.match(fs.readFileSync(require('node:path').join(__dirname,'../docs/index.html'),'utf8'),/<p id="locale-coverage"[^>]*hidden/);
+function coverageCase({lang,partialFlag=true,count=3,loaded=true,likesState='ready',filtered=0,expectedVisible=true}){
+ const nodes=Object.fromEntries(['locale-coverage','likes-status','result-count','empty','empty-title','empty-copy','clear'].map(id=>[id,{hidden:true,textContent:''}]));
+ const items=Array.from({length:count},(_,i)=>({id:String(i),editions:{[lang]:{pdf:'test.pdf'}}}));
+ const context={lang,lastLang:lang==='universal'?'xh':lang,base:s=>s.split('-')[0],pilotCodes:new Set(all.filter(x=>!['en','zh','fr','es','sw','ar','pt','universal'].includes(x))),manifest:{locales:{[lang]:{partial:partialFlag},xh:{partial:partialFlag}}},locales:actualLocales,discovery:null,catalog:loaded?{}:null,items,likesState,loading:false,errorMessage:'',category:'all',order:'editorial',search:{value:filtered?'search':''},pageView:null,pageList:[],pageShown:0,voteRevision:0,document:{activeElement:null},gallery:{replaceChildren(){},setAttribute(){}},$:(id)=>nodes[id],resetPages(){},chooseList(){return items.slice(0,filtered)},appendPage(){},syncPager(){},Intl};
+ vm.createContext(context);
+ vm.runInContext(cut('const ui =','const native =')+cut('const interpolateCount =','function chooseList()')+cut('function paintStatus()','const PAGE_SIZE=')+cut('function paint()','async function loadLikes(')+'\npaint();',context);
+ const n=nodes['locale-coverage'];
+ assert.equal(n.hidden,!expectedVisible);
+ assert.equal(n.textContent,expectedVisible?actualLocales.chrome[lang].partialCoverage.replace('{n}',new Intl.NumberFormat(lang).format(count)):'');
+ if(expectedVisible){assert.match(n.textContent,/AI/);assert.ok(!n.textContent.includes('{n}'))}
+ if(likesState==='offline')assert.equal(nodes['likes-status'].textContent,actualLocales.chrome[lang].unavailable);
+}
+coverageCase({lang:'xh',filtered:1});
+coverageCase({lang:'xh',likesState:'offline',filtered:0});
+coverageCase({lang:'zu',filtered:0});
+coverageCase({lang:'xh',loaded:false,expectedVisible:false,count:0});
+coverageCase({lang:'xh',partialFlag:false,expectedVisible:false});
+coverageCase({lang:'en',partialFlag:false,expectedVisible:false});
+coverageCase({lang:'universal',expectedVisible:false});
+console.log('PASS 7 unified-gallery coverage disclosure states, actual locale strings and separate likes status');

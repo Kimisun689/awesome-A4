@@ -94,9 +94,9 @@ function verifyPages(dir = '') {
       m => new URL(m[1], home + rel).href);
     assert.equal(scripts.length, 1, 'Expected one tracker on ' + rel);
     // Legacy source pages have their tracker versions aligned by stage_download_analytics.
-    // The new isiZulu source must already reference the current tracker; the shipped
+    // The isiZulu and isiXhosa source pages must already reference the current tracker; the shipped
     // site must match it on every PDF-bearing page.
-    if (staged || rel === 'language-pilots/zu/index.html') {
+    if (staged || ['language-pilots/zu/index.html','language-pilots/xh/index.html'].includes(rel)) {
       assert.equal(scripts[0], home + tracker, 'Stale tracker on ' + rel);
     }
     pages++;
@@ -130,6 +130,29 @@ for(const id of zuIds) {
   assert.deepEqual(mock(home,'zu').fire('https://example.org/awesome-A4/'+full),[]);
   for(const privacy of [{navigator:{globalPrivacyControl:true}},{navigator:{doNotTrack:'1'}},{window:{doNotTrack:'1'}}]) {
     const blocked=mock(zuPage,undefined,privacy,'zu-Latn');
+    assert.deepEqual(blocked.events,[]);
+    assert.deepEqual(blocked.fire(href),[]);
+  }
+}
+// isiXhosa: actual download paths and attribution for direct and regional tags.
+const xhPage=home+'language-pilots/xh/';
+const xhIds=['family-paper-symbol-bingo','paper-reading-reflection-cards','fold-a-reading-line-guide'];
+const xhDirectory=mock(xhPage,undefined,{},'xh-Latn');
+assert.deepEqual(xhDirectory.events,[{kind:'page',lang:'xh'}]);
+assert.deepEqual(mock(home,'xh').events,[{kind:'page',lang:'xh'}]);
+assert.deepEqual(mock(home,'xh-Latn').events,[{kind:'page',lang:'xh'}]);
+assert.deepEqual(mock(home,'xh-Latn-ZA').events,[{kind:'page',lang:'xh'}]);
+for(const id of xhIds) {
+  const href='assets/'+id+'.pdf';
+  const full='language-pilots/xh/'+href;
+  assert.deepEqual(xhDirectory.fire(href), detailed('xh',id));
+  assert.deepEqual(mock(home,'zu').fire(full), detailed('xh',id));
+  assert.deepEqual(mock(home,'xh').fire(full+'?private=1#x'), detailed('xh',id));
+  assert.deepEqual(mock(home,'xh').fire(full.replace('/xh/','/zz/')),[]);
+  assert.deepEqual(mock(home,'xh').fire(full.replace(/\.pdf$/,'_invalid.pdf')),[]);
+  assert.deepEqual(mock(home,'xh').fire('https://example.org/awesome-A4/'+full),[]);
+  for(const privacy of [{navigator:{globalPrivacyControl:true}},{navigator:{doNotTrack:'1'}},{window:{doNotTrack:'1'}}]) {
+    const blocked=mock(xhPage,undefined,privacy,'xh-Latn');
     assert.deepEqual(blocked.events,[]);
     assert.deepEqual(blocked.fire(href),[]);
   }
