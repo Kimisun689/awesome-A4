@@ -99,6 +99,74 @@ BEDTIME_GUIDE = {'en': ('48 Printable Bedtime Conversation Cards (Free A4 PDF)',
          'إذا كان الموضوع صعبًا، فاسأل الطفل إن كان يريد أن تستمع إليه أم أن تفكرا معًا.',
          'في المجموعة اختاروا أسئلة خفيفة وتجنبوا الأسماء والتفاصيل الخاصة ولا تسجلوا الإجابات. يمكن لأي شخص '
          'التجاوز.'])}
+# Search-facing guidance for an existing one-page CC0 reading worksheet.
+EVIDENCE_GUIDE = {'en': ['Reading Comprehension: Find Text Evidence (Free A4 Worksheet)',
+        'A short story with four questions and a fold-back answer key. On one printable A4 sheet, practise '
+        'finding evidence, making a likely inference and knowing when information is missing.',
+        'How to use The Bookmark by the Window',
+        ['Print one A4 sheet at actual size, single-sided. Fold the answer strip behind the page before '
+         'reading.',
+         'Read the story, say or write each answer and point to the clue. Decide whether the answer is '
+         'stated, a likely inference or cannot be known.',
+         'Unfold the key and discuss the evidence. Two answers are stated in the story, one is likely and '
+         'one cannot be known. Answer aloud to reuse the sheet; pencil is optional.']],
+ 'zh': ['阅读理解练习：从短故事找证据｜免费A4练习纸',
+        '一篇短故事、四道问题和可折到背面的参考答案。一张A4纸练习寻找原文证据、合理推断和识别信息不足。',
+        '《窗边的书签》怎么玩',
+        ['用原尺寸单面打印一张A4纸。读故事前把参考答案折到背面。',
+         '阅读故事，口头或书面回答每一题，再指出线索。判断答案是原文所述、合理推测还是无法确定。',
+         '展开答案，讨论证据：两题原文有明确答案，一题是合理推测，一题信息不足。口头回答可以复用纸张，铅笔可选。']],
+ 'fr': ['Compréhension de lecture : trouver des preuves dans le texte – fiche A4 gratuite',
+        'Une histoire courte, quatre questions et un corrigé à replier. Sur une feuille A4, repérez les '
+        'indices, faites une déduction probable et reconnaissez les informations manquantes.',
+        'Comment utiliser « Le marque-page près de la fenêtre »',
+        ['Imprimez une feuille A4 à taille réelle, au recto. Repliez la bande de réponses vers l’arrière '
+         'avant la lecture.',
+         'Lisez l’histoire, dites ou écrivez chaque réponse et montrez l’indice. Est-elle donnée par le '
+         'texte, probable d’après les indices ou impossible à connaître ?',
+         'Dépliez le corrigé et discutez des indices. Deux réponses sont données par le texte, une est '
+         'probable et une est impossible à connaître. Répondez oralement pour réutiliser la feuille ; crayon '
+         'facultatif.']],
+ 'es': ['Comprensión lectora: encontrar pistas en un texto – ficha A4 gratis',
+        'Un cuento breve, cuatro preguntas y soluciones en una tira plegable. En una hoja A4, practica '
+        'encontrar evidencias, hacer una deducción probable y reconocer cuándo faltan datos.',
+        'Cómo usar «El marcapáginas junto a la ventana»',
+        ['Imprime una hoja A4 a tamaño real por una sola cara. Dobla la tira de soluciones hacia atrás antes '
+         'de leer.',
+         'Lee el cuento, di o escribe cada respuesta y señala la pista. Decide si el cuento lo dice, si es '
+         'una deducción probable o si no se puede saber.',
+         'Desdobla las soluciones y comenta las pistas. El cuento da dos respuestas, una es probable y otra '
+         'no se puede saber. Responde oralmente para reutilizar la hoja; el lápiz es opcional.']],
+ 'sw': ['Ufahamu wa kusoma: tafuta ushahidi katika hadithi – karatasi ya A4 bila malipo',
+        'Hadithi fupi, maswali manne na ukanda wa majibu wa kukunja. Tumia ukurasa mmoja wa A4 kutafuta '
+        'vidokezo, kufanya makisio yanayoungwa mkono na vidokezo na kutambua taarifa zinazokosekana.',
+        'Jinsi ya kutumia «Alama ya kitabu karibu na dirisha»',
+        ['Chapisha ukurasa mmoja wa A4 kwa ukubwa halisi, upande mmoja. Kunja ukanda wa majibu nyuma kabla '
+         'ya kusoma.',
+         'Soma hadithi, sema au andika kila jibu kisha onyesha kidokezo. Je, jibu limesemwa, linaelekea kuwa '
+         'sahihi kutokana na vidokezo, au hatuwezi kulijua?',
+         'Fungua ukanda wa majibu na jadilini vidokezo. Majibu mawili yameelezwa moja kwa moja katika '
+         'hadithi, moja linaelekea kuwa sahihi na moja halijulikani. Jibu kwa mdomo ili utumie karatasi '
+         'tena; penseli si lazima.']],
+ 'pt': ['Compreensão de leitura: encontrar evidências no texto – atividade A4 grátis',
+        'Uma história curta, quatro perguntas e respostas numa faixa dobrável. Em uma folha A4, pratique '
+        'localizar pistas, fazer uma inferência provável e reconhecer quando faltam informações.',
+        'Como usar «O marcador de página junto à janela»',
+        ['Imprima uma folha A4 em tamanho real, de um só lado. Dobre a faixa de respostas para trás antes da '
+         'leitura.',
+         'Leia a história, diga ou escreva cada resposta e aponte a pista. A história diz isso, é uma '
+         'conclusão provável ou não dá para saber?',
+         'Desdobre as respostas e converse sobre as pistas. Duas respostas estão na história, uma é provável '
+         'e outra não dá para saber. Responda oralmente para reutilizar a folha; lápis opcional.']],
+ 'ar': ['ورقة عمل مجانية لفهم المقروء: استخراج الدليل من النص',
+        'قصة قصيرة وأربعة أسئلة وشريط إجابات قابل للطي. تدرّب باستخدام ورقة A4 واحدة على إيجاد القرائن '
+        'واستخلاص استنتاج مرجح ومعرفة متى لا تكفي المعلومات.',
+        'كيفية استخدام «علامة الكتاب بجانب النافذة»',
+        ['اطبع ورقة A4 واحدة بالحجم الفعلي وعلى وجه واحد. اطو شريط الإجابات إلى الخلف قبل قراءة القصة.',
+         'اقرأ القصة وقل أو اكتب كل إجابة، ثم أشر إلى القرينة. هل الإجابة مذكورة في النص، أم هي استنتاج '
+         'مرجح، أم لا يمكن معرفتها؟',
+         'افتح شريط الإجابات وناقش القرائن. إجابتان مذكورتان في النص، وواحدة مرجحة، وواحدة لا يمكن معرفتها. '
+         'يمكن الإجابة شفهيًا لإعادة استخدام الورقة؛ قلم الرصاص اختياري.']]}
 SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{0,95}$", re.I)
 RTL = {"ar", "fa", "he", "ur"}
 
@@ -255,6 +323,10 @@ def build_discovery(root, catalog):
             if (slug == "take-turns-listening-with-bedtime-cards" and
                     not universal and item.get("pages") == 6 and item.get("print_mode") == "single-sided"):
                 title, summary, heading, paragraphs = BEDTIME_GUIDE[lang]
+                guide = (heading, paragraphs)
+            elif (slug == "find-evidence-in-a-short-story" and
+                    not universal and item.get("pages") == 1 and item.get("print_mode") == "single-sided"):
+                title, summary, heading, paragraphs = EVIDENCE_GUIDE[lang]
                 guide = (heading, paragraphs)
             book[lang]=dict(path=f"works/{slug}/{lang}/",title=title,desc=summary, guide=guide,
                             instructions=instructions,pdf=pdf,image=image,universal=universal,
