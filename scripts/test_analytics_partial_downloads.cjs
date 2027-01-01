@@ -20,13 +20,13 @@ const registry = read('scripts/stage_partial_gallery_locales.py')
 const locales = Array.from(registry?.matchAll(/^\s*"([a-z0-9-]+)":/gm) || [], m => m[1]);
 assert.ok(locales.length >= 8, 'Use the full supplemental gallery locale registry');
 
-function mock(locationHref, locale, privacy={}) {
+function mock(locationHref, locale, privacy={}, documentLang='en') {
   let events = [];
   const handlers = {};
   const location = new URL(locationHref);
   const document = {
     getElementById: id => id === 'locale' && locale ? {value: locale} : null,
-    documentElement: {lang: 'en'},
+    documentElement: {lang: documentLang},
     visibilityState: 'visible',
     readyState: 'complete',
     addEventListener: (type, listener) => {handlers[type] = listener;},
@@ -93,7 +93,12 @@ function verifyPages(dir = '') {
     const scripts = Array.from(html.matchAll(/<script\b[^>]*?\bsrc=["']([^"']*a4-analytics\.js[^"']*)["']/gi),
       m => new URL(m[1], home + rel).href);
     assert.equal(scripts.length, 1, 'Expected one tracker on ' + rel);
-    if (staged) assert.equal(scripts[0], home + tracker, 'Stale tracker on ' + rel);
+    // Legacy source pages have their tracker versions aligned by stage_download_analytics.
+    // The new isiZulu source must already reference the current tracker; the shipped
+    // site must match it on every PDF-bearing page.
+    if (staged || rel === 'language-pilots/zu/index.html') {
+      assert.equal(scripts[0], home + tracker, 'Stale tracker on ' + rel);
+    }
     pages++;
     for (const url of links) {
       const canonical = url.origin + url.pathname;
@@ -106,6 +111,29 @@ function verifyPages(dir = '') {
   }
 }
 verifyPages();
+// Zulu: actual preview/download paths and attribution for direct and regional tags.
+const zuPage=home+'language-pilots/zu/';
+const zuIds=['family-paper-symbol-bingo','paper-reading-reflection-cards','fold-a-reading-line-guide'];
+const zuDirectory=mock(zuPage, undefined, {}, 'zu-Latn');
+assert.deepEqual(zuDirectory.events,[{kind:'page',lang:'zu'}]);
+assert.deepEqual(mock(home,'zu').events,[{kind:'page',lang:'zu'}]);
+assert.deepEqual(mock(home,'zu-Latn').events,[{kind:'page',lang:'zu'}]);
+assert.deepEqual(mock(home,'zz').events,[{kind:'page',lang:'unknown'}]);
+for(const id of zuIds) {
+  const href='assets/'+id+'.pdf';
+  const full='language-pilots/zu/'+href;
+  assert.deepEqual(zuDirectory.fire(href), detailed('zu',id));
+  assert.deepEqual(mock(home,'fr').fire(full), detailed('zu',id));
+  assert.deepEqual(mock(home,'zu').fire(full+'?private=1#x'), detailed('zu',id));
+  assert.deepEqual(mock(home,'zu').fire(full.replace('/zu/','/zz/')),[]);
+  assert.deepEqual(mock(home,'zu').fire(full.replace(/\.pdf$/,'_invalid.pdf')),[]);
+  assert.deepEqual(mock(home,'zu').fire('https://example.org/awesome-A4/'+full),[]);
+  for(const privacy of [{navigator:{globalPrivacyControl:true}},{navigator:{doNotTrack:'1'}},{window:{doNotTrack:'1'}}]) {
+    const blocked=mock(zuPage,undefined,privacy,'zu-Latn');
+    assert.deepEqual(blocked.events,[]);
+    assert.deepEqual(blocked.fire(href),[]);
+  }
+}
 const first = 'language-pilots/ta/assets/family-paper-symbol-bingo.pdf';
 const m = mock(home, 'ta');
 assert.deepEqual(m.fire(first,'auxclick',1),detailed('ta','family-paper-symbol-bingo'));
