@@ -64,6 +64,7 @@ def stage_download_analytics(site):
     # missing/duplicate trackers and unknown targets still fail the regression.
     targets = [
         *(site / "browse").glob("*/index.html"),
+        *(site / "category").glob("*/*/index.html"),
         *(site / "works").glob("*/*/index.html"),
     ]
     for family in ("language-pilots", "reading-circle"):

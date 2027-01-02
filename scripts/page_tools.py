@@ -25,7 +25,7 @@ def language_menu(links, lang, up):
     items = "".join(
         f'<span class="page-current" lang="{k}" dir="auto" aria-current="page">{h(NATIVE[k])}</span>'
         if k == lang else
-        f'<a href="{h(up+path)}" lang="{k}" hreflang="{k}" dir="auto">{h(NATIVE[k])}</a>'
+        f'<a href="{h(up+path)}" lang="{k}" hreflang="{"pt-BR" if k == "pt" else k}" dir="auto">{h(NATIVE[k])}</a>'
         for k, path in links.items())
     return (f'<details class="page-tool page-lang"><summary>{GLOBE}<span>{h(label)} · '
             f'<bdi lang="{lang}">{h(NATIVE[lang])}</bdi></span></summary>'
